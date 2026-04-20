@@ -1,0 +1,32 @@
+<% layout("layouts/boilerplate") %>
+
+    <div class="container mt-5">
+
+        <% if (user) { %>
+
+            <div class="card p-4 shadow text-center">
+
+                <h2>Welcome, <%= user.fullName %>
+                </h2>
+                <hr>
+
+                <h4>Balance: ₹ <%= user.balance %>
+                </h4>
+
+                <div class="mt-4">
+                    <a href="/transfer" class="btn btn-primary">Send Money</a>
+                    <a href="/transactions" class="btn btn-info">Transactions</a>
+                    <a href="/logout" class="btn btn-danger">Logout</a>
+                </div>
+
+            </div>
+
+            <% } else { %>
+
+                <div class="alert alert-danger text-center">
+                    User not found. Please login again.
+                </div>
+
+                <% } %>
+
+    </div>

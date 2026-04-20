@@ -1,0 +1,41 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container d-flex justify-content-center align-items-center" style="height:90vh;">
+
+        <div class="card shadow-lg p-5 text-center rounded-4" style="max-width:500px; width:100%;">
+
+            <!-- ICON -->
+            <div class="mb-4">
+                <i class="bi bi-check-circle-fill text-success" style="font-size:70px;"></i>
+            </div>
+
+            <!-- TITLE -->
+            <h2 class="text-success fw-bold">Payment Successful</h2>
+
+            <!-- MESSAGE -->
+            <p class="text-muted mt-2">
+                Your transaction has been completed successfully.
+            </p>
+
+            <hr>
+
+            <!-- DETAILS -->
+            <div class="text-start mt-3">
+                <p><strong>Sender:</strong>
+                    <%= sender || "N/A" %>
+                </p>
+                <p><strong>Receiver:</strong>
+                    <%= receiver || "N/A" %>
+                </p>
+                <p><strong>Amount:</strong> ₹<%= amount || 0 %>
+                </p>
+            </div>
+
+            <!-- BUTTON -->
+            <a href="/transfer" class="btn btn-primary mt-4 w-100">
+                🔁 Make Another Transfer
+            </a>
+
+        </div>
+
+    </div>

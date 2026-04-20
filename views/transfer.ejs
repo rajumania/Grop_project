@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container mt-5">
+        <div class="card shadow-lg p-4 rounded-4" style="max-width:500px; margin:auto;">
+
+            <h3 class="text-center text-primary mb-4">💳 Secure Money Transfer</h3>
+
+            <div class="alert alert-info text-center">
+                <strong>
+                    <%= currentUser.fullName %>
+                </strong><br>
+                Email: <%= email %><br>
+                    Balance: ₹ <%= currentUser.balance %>
+            </div>
+
+            <form action="/send-otp" method="POST">
+                <label class="fw-bold">Select Receiver</label>
+                <select name="receiverAcc" class="form-control mb-3" required>
+                    <option value="">Choose Receiver</option>
+                    <% users.forEach(user=> { %>
+                        <option value="<%= user.accountNumber %>">
+                            <%= user.fullName %> - <%= user.accountNumber %>
+                        </option>
+                        <% }) %>
+                </select>
+
+                <label class="fw-bold">Amount</label>
+                <input name="amount" type="number" class="form-control mb-3" placeholder="Enter amount" required>
+
+                <button class="btn btn-warning w-100">📩 Send OTP</button>
+            </form>
+
+            <hr>
+
+            <form action="/verify-otp" method="POST">
+                <label class="fw-bold">Enter OTP</label>
+                <input name="otp" class="form-control mb-3" placeholder="6-digit OTP" required>
+
+                <button class="btn btn-success w-100">✅ Confirm Transfer</button>
+            </form>
+
+        </div>
+    </div>

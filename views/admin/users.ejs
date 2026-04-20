@@ -1,0 +1,77 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container mt-5">
+        <div class="card shadow p-4">
+            <h2 class="mb-4 text-center">Manage Users</h2>
+
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Account No</th>
+                        <th>Balance</th>
+                        <th>Role</th>
+                        <th>Blocked</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% users.forEach((user, index)=> { %>
+                        <tr>
+                            <td>
+                                <%= index + 1 %>
+                            </td>
+                            <td>
+                                <%= user.fullName %>
+                            </td>
+                            <td>
+                                <%= user.email %>
+                            </td>
+                            <td>
+                                <%= user.mobile %>
+                            </td>
+                            <td>
+                                <%= user.accountNumber %>
+                            </td>
+                            <td>₹ <%= user.balance %>
+                            </td>
+                            <td>
+                                <%= user.role %>
+                            </td>
+                            <td>
+                                <% if (user.isBlocked) { %>
+                                    <span class="badge bg-danger">Yes</span>
+                                    <% } else { %>
+                                        <span class="badge bg-success">No</span>
+                                        <% } %>
+                            </td>
+                            <td>
+                                <a href="/admin/users/<%= user._id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+
+                                <% if (user.isBlocked) { %>
+                                    <form action="/admin/users/<%= user._id %>/unblock?_method=PUT" method="POST"
+                                        class="d-inline">
+                                        <button class="btn btn-success btn-sm">Unblock</button>
+                                    </form>
+                                    <% } else { %>
+                                        <form action="/admin/users/<%= user._id %>/block?_method=PUT" method="POST"
+                                            class="d-inline">
+                                            <button class="btn btn-secondary btn-sm">Block</button>
+                                        </form>
+                                        <% } %>
+
+                                            <form action="/admin/users/<%= user._id %>?_method=DELETE" method="POST"
+                                                class="d-inline">
+                                                <button class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>

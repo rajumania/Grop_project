@@ -1,0 +1,33 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container mt-5">
+        <div class="card p-4 shadow">
+
+            <h3>Account Details</h3>
+
+            <p><b>Name:</b>
+                <%= listing.fullName %>
+            </p>
+            <p><b>Email:</b>
+                <%= listing.email %>
+            </p>
+            <p><b>Mobile:</b>
+                <%= listing.mobile %>
+            </p>
+            <p><b>Account:</b>
+                <%= listing.accountNumber %>
+            </p>
+            <p><b>Balance:</b> ₹ <%= listing.balance %>
+            </p>
+            <p><b>Role:</b>
+                <%= listing.role %>
+            </p>
+
+            <a href="/listings/<%= listing._id %>/edit" class="btn btn-warning">Edit</a>
+
+            <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+                <button class="btn btn-danger mt-2">Delete</button>
+            </form>
+
+        </div>
+    </div>

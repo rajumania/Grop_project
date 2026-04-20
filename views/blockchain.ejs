@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Blockchain Ledger</title>
+</head>
+
+<body>
+    <h1>🏦 Bank Blockchain Ledger</h1>
+    <h3>Chain Valid: <%= valid %>
+    </h3>
+
+    <% chain.forEach(block=> { %>
+        <hr>
+        <p><b>Block #:</b>
+            <%= block.index %>
+        </p>
+        <p><b>Transaction:</b>
+            <%= JSON.stringify(block.transaction) %>
+        </p>
+        <p><b>Hash:</b>
+            <%= block.hash %>
+        </p>
+        <p><b>Prev Hash:</b>
+            <%= block.previousHash %>
+        </p>
+        <% }) %>
+
+</body>
+
+</html>

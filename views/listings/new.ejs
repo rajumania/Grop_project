@@ -1,0 +1,35 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+
+                <div class="card shadow-lg p-4">
+                    <h3 class="text-center mb-4 text-primary">Open Account</h3>
+
+                    <form method="POST" action="/listings">
+
+                        <input name="listing[fullName]" class="form-control mb-2" placeholder="Full Name" required>
+                        <input name="listing[email]" class="form-control mb-2" placeholder="Email" required>
+                        <input name="listing[mobile]" class="form-control mb-2" placeholder="Mobile" required>
+                        <input name="listing[accountNumber]" class="form-control mb-2" placeholder="Account Number"
+                            required>
+
+                        <input type="number" name="listing[balance]" class="form-control mb-2" placeholder="Balance">
+
+                        <select name="listing[role]" class="form-control mb-2">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+
+                        <input type="password" name="listing[password]" class="form-control mb-3" placeholder="Password"
+                            required>
+
+                        <button class="btn btn-primary w-100">Create</button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,54 @@
+npm init -y
+npm install express
+npm install ejs
+npm i mongoose
+
+abb ekk model folder create karenge jisme Schema data pass kar sake for each
+
+After that you have to create one folder date store the initilization data you you wannt to delet all data in futer then you can do it
+
+abb index route create karenge jaha CRUD Operation use karange(
+    GET   /User-> all User will come
+
+)
+
+
+ejs ko asse karne ke badh views->
+                              users->
+                                  jitna bhi user ke me aad karna hoga to we use it
+
+
+
+now Index route(
+    GET /Listings-> all listings
+) 
+abb show route create karenge(
+    GET /users/:id -> all data we will return by this
+    app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.urlencoded({ extended: true }));
+)
+
+CRUD CRUD CRUD CURD CURD CURD CURD
+
+CREATE-> NEW  & CREATE route(
+    GET /listing/new -> Form banao
+    POST /List        <- when submit the POST
+)
+
+Update:EDIT & UPdate Route
+(
+    GET  /listing/:id/edit -> Edit Form
+    PUT   listings/:id     ->>>>>>> for this we should i method-override
+)
+
+
+app.delete route ->>>>
+
+CRUD -----------CRUD ---> OPeration Complete okkk
+
+EJS mate----> Embedded javaScript(That will give layout for Structure-template)
+
+ npm install ejs
+
+
+ After that we should create foler PUBLIC that will give static file for custom
