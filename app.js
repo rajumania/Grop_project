@@ -1,4 +1,5 @@
 require("dotenv").config();
+console.log("MONGO_URL =", process.env.MONGO_URL);
 const express = require("express");
 const app = express();
 
@@ -51,13 +52,16 @@ app.use(async (req, res, next) => {
     next();
 });
 
-mongoose
-    .connect(process.env.MONGO_URL || "mongodb://127.0.0.1:27017/Bank")
+const dbUrl = process.env.MONGO_URL;
+
+if (!dbUrl) {
+    console.log("❌ MONGO_URL not found");
+    process.exit(1);
+}
+
+mongoose.connect(dbUrl)
     .then(() => console.log("✅ MongoDB Connected"))
-    .catch((err) => {
-        console.error("❌ DB Error:", err);
-        process.exit(1);
-    });
+    .catch((err) => console.log("❌ DB Error:", err));
 
 const asyncWrap = (fn) => (req, res, next) =>
     Promise.resolve(fn(req, res, next)).catch(next);

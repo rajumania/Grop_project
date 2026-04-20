@@ -1,85 +1,52 @@
-/* ================== GLOBAL ================== */
-body {
-    background-color: #f4f7fb;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-/* ================== NAVBAR ================== */
-.navbar {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* ================== CARDS ================== */
-.card {
-    border-radius: 15px;
-    border: none;
-}
-
-/* ================== BUTTONS ================== */
-.btn {
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    transform: scale(1.03);
-}
-
-/* ================== TABLE ================== */
-.table {
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-/* ================== HERO SECTION ================== */
-.hero {
+/* ================== CAROUSEL HERO ================== */
+.hero-slide {
+    min-height: 350px;
     background: linear-gradient(135deg, #0d3b66, #145da0);
     color: white;
     padding: 60px 20px;
-    text-align: center;
-    border-radius: 10px;
+    border-radius: 0 0 15px 15px;
 }
 
-/* ================== FOOTER ================== */
-footer {
-    background-color: #212529;
-    color: white;
-    text-align: center;
-    padding: 10px;
+/* Text Styling */
+.hero-slide h1 {
+    font-weight: 700;
 }
 
-/* ================== MOBILE RESPONSIVE ================== */
+.hero-slide p {
+    font-size: 18px;
+}
+
+/* Buttons inside carousel */
+.carousel-item .btn {
+    min-width: 180px;
+}
+
+/* Arrows styling */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-size: 70% 70%;
+}
+
+/* Indicators dots */
+.carousel-indicators [data-bs-target] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* ================== MOBILE FIX ================== */
 @media (max-width: 768px) {
 
-    h1 {
+    .hero-slide {
+        min-height: 260px;
+        padding: 40px 15px;
+    }
+
+    .hero-slide h1 {
         font-size: 24px;
     }
 
-    h2 {
-        font-size: 20px;
-    }
-
-    h3 {
-        font-size: 18px;
-    }
-
-    .card {
-        padding: 15px !important;
-    }
-
-    .btn {
-        width: 100%;
-    }
-
-    .navbar-brand {
-        font-size: 18px;
-    }
-
-    table {
+    .hero-slide p {
         font-size: 14px;
-    }
-
-    .hero {
-        padding: 40px 10px;
     }
 }

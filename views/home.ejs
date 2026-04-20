@@ -1,36 +1,156 @@
 <% layout("layouts/boilerplate") %>
 
-    <section class="hero text-center py-5">
-        <div class="container">
-            <h1 class="fw-bold display-5">Your Money, Our Responsibility</h1>
-            <p class="lead">Secure • Fast • Digital Banking Experience</p>
-            <a href="/register" class="btn btn-info btn-lg mt-3">Open Account</a>
+    <!-- HERO CAROUSEL -->
+    <div id="bankCarousel" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#bankCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#bankCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#bankCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#bankCarousel" data-bs-slide-to="3"></button>
         </div>
-    </section>
 
+        <div class="carousel-inner">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <div class="hero-slide d-flex align-items-center justify-content-center text-center">
+                    <div class="container">
+                        <h1 class="fw-bold display-5">Your Money, Our Responsibility</h1>
+                        <p class="lead">Secure • Fast • Digital Banking Experience</p>
+                        <a href="/register" class="btn btn-info btn-lg mt-3">Open Account</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <div class="hero-slide d-flex align-items-center justify-content-center text-center">
+                    <div class="container">
+                        <h1 class="fw-bold display-5">Safe & Secure Banking</h1>
+                        <p class="lead">Advanced authentication and protected digital transactions for every user.</p>
+                        <a href="/login" class="btn btn-warning btn-lg mt-3">Login Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+                <div class="hero-slide d-flex align-items-center justify-content-center text-center">
+                    <div class="container">
+                        <h1 class="fw-bold display-5">Instant Money Transfer</h1>
+                        <p class="lead">Transfer money quickly, track payments, and manage balances with ease.</p>
+                        <a href="/transfer" class="btn btn-success btn-lg mt-3">Send Money</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="carousel-item">
+                <div class="hero-slide d-flex align-items-center justify-content-center text-center">
+                    <div class="container">
+                        <h1 class="fw-bold display-5">Smart Account Management</h1>
+                        <p class="lead">Monitor transactions, manage accounts, and experience modern banking services.
+                        </p>
+                        <a href="/transactions" class="btn btn-primary btn-lg mt-3">View Transactions</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#bankCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#bankCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- SERVICES SECTION -->
     <div class="container my-5">
         <div class="row text-center g-4">
 
             <div class="col-12 col-md-4">
                 <div class="card p-4 h-100 shadow-sm">
                     <h4>🔐 Secure Login</h4>
-                    <p>Advanced encrypted authentication system to protect your data.</p>
+                    <p>Advanced encrypted authentication system to protect your data and bank access.</p>
                 </div>
             </div>
 
             <div class="col-12 col-md-4">
                 <div class="card p-4 h-100 shadow-sm">
                     <h4>💳 Account Management</h4>
-                    <p>Create, update and manage bank accounts with full security.</p>
+                    <p>Create, update and manage bank accounts with full security and convenience.</p>
                 </div>
             </div>
 
             <div class="col-12 col-md-4">
                 <div class="card p-4 h-100 shadow-sm">
                     <h4>📊 Transaction Monitoring</h4>
-                    <p>Track transactions and maintain transparent financial records.</p>
+                    <p>Track transactions and maintain transparent financial records in one place.</p>
                 </div>
             </div>
 
+        </div>
+    </div>
+
+    <!-- EXTRA BANK FEATURES -->
+    <div class="container my-5">
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card text-center p-4 h-100 shadow-sm">
+                    <div class="fs-1 mb-3">🏦🙄</div>
+                    <h5>Trusted Banking</h5>
+                    <p class="mb-0">Reliable banking services designed for students, families, and businesses.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card text-center p-4 h-100 shadow-sm">
+                    <div class="fs-1 mb-3">⚡</div>
+                    <h5>Fast Transfers</h5>
+                    <p class="mb-0">Move money quickly with an easy and smooth transfer experience.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card text-center p-4 h-100 shadow-sm">
+                    <div class="fs-1 mb-3">📱</div>
+                    <h5>Digital Access</h5>
+                    <p class="mb-0">Access your account anytime from desktop, tablet, or mobile devices.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card text-center p-4 h-100 shadow-sm">
+                    <div class="fs-1 mb-3">🛡️</div>
+                    <h5>Fraud Protection</h5>
+                    <p class="mb-0">Built-in safeguards and admin monitoring to help prevent misuse.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ABOUT BANK SECTION -->
+    <div class="container my-5">
+        <div class="card shadow-sm p-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-3">Why Choose SecureBank?</h2>
+                    <p>
+                        SecureBank provides a modern and reliable banking platform where users can create accounts,
+                        manage balances, transfer money, and monitor transactions with ease.
+                    </p>
+                    <p class="mb-0">
+                        Our goal is to make digital banking simple, secure, and accessible for everyone.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center mt-4 mt-md-0">
+                    <div class="fs-1">💼 💰 🔐 📈</div>
+                </div>
+            </div>
         </div>
     </div>
